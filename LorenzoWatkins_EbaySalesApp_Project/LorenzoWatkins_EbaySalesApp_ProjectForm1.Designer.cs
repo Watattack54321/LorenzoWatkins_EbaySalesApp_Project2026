@@ -42,13 +42,16 @@
             rdoClothing = new RadioButton();
             rdoElectronics = new RadioButton();
             openFileDialog1 = new OpenFileDialog();
+            menuStrip1 = new MenuStrip();
+            mnuTransactions = new ToolStripMenuItem();
+            mnuShowSelectedTransactions = new ToolStripMenuItem();
             components.Add(openFileDialog1);
             grpCategory.SuspendLayout();
             SuspendLayout();
             // 
             // txtProduct
             // 
-            txtProduct.Location = new Point(20, 20);
+            txtProduct.Location = new Point(20, 45);
             txtProduct.Name = "txtProduct";
             txtProduct.PlaceholderText = "Enter customer name (Alt+C)";
             txtProduct.Size = new Size(300, 23);
@@ -58,7 +61,7 @@
             // 
             // txtPrice
             // 
-            txtPrice.Location = new Point(20, 67);
+            txtPrice.Location = new Point(20, 92);
             txtPrice.Name = "txtPrice";
             txtPrice.PlaceholderText = "Enter sale price";
             txtPrice.Size = new Size(150, 23);
@@ -68,7 +71,7 @@
             // 
             // btnCalc
             // 
-            btnCalc.Location = new Point(20, 160);
+            btnCalc.Location = new Point(20, 185);
             btnCalc.Name = "btnCalc";
             btnCalc.Size = new Size(120, 30);
             btnCalc.TabIndex = 4;
@@ -79,14 +82,14 @@
             // lstOut
             // 
             lstOut.FormattingEnabled = true;
-            lstOut.Location = new Point(20, 215);
+            lstOut.Location = new Point(20, 240);
             lstOut.Name = "lstOut";
             lstOut.Size = new Size(540, 145);
             lstOut.TabIndex = 10;
             // 
             // btnClear
             // 
-            btnClear.Location = new Point(243, 160);
+            btnClear.Location = new Point(243, 185);
             btnClear.Name = "btnClear";
             btnClear.Size = new Size(77, 30);
             btnClear.TabIndex = 5;
@@ -96,7 +99,7 @@
             // 
             // btnQuit
             // 
-            btnQuit.Location = new Point(440, 160);
+            btnQuit.Location = new Point(440, 185);
             btnQuit.Name = "btnQuit";
             btnQuit.Size = new Size(78, 30);
             btnQuit.TabIndex = 6;
@@ -113,11 +116,12 @@
             Controls.Add(btnQuit);
             Controls.Add(grpCategory);
             Controls.Add(lstOut);
+            Controls.Add(menuStrip1);
             // 
             // lblProduct
             // 
             lblProduct.AutoSize = true;
-            lblProduct.Location = new Point(20, 2);
+            lblProduct.Location = new Point(20, 27);
             lblProduct.Name = "lblProduct";
             lblProduct.Size = new Size(97, 15);
             lblProduct.TabIndex = 0;
@@ -126,7 +130,7 @@
             // lblPrice
             // 
             lblPrice.AutoSize = true;
-            lblPrice.Location = new Point(20, 46);
+            lblPrice.Location = new Point(20, 71);
             lblPrice.Name = "lblPrice";
             lblPrice.Size = new Size(36, 15);
             lblPrice.TabIndex = 4;
@@ -137,7 +141,7 @@
             grpCategory.Controls.Add(rdoCollectibles);
             grpCategory.Controls.Add(rdoClothing);
             grpCategory.Controls.Add(rdoElectronics);
-            grpCategory.Location = new Point(340, 10);
+            grpCategory.Location = new Point(340, 35);
             grpCategory.Name = "grpCategory";
             grpCategory.Size = new Size(200, 125);
             grpCategory.TabIndex = 12;
@@ -183,11 +187,35 @@
             openFileDialog1.Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
             openFileDialog1.Title = "Open eBay Fee Configuration File";
             // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuTransactions });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(600, 24);
+            menuStrip1.TabIndex = 16;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // mnuTransactions
+            // 
+            mnuTransactions.DropDownItems.AddRange(new ToolStripItem[] { mnuShowSelectedTransactions });
+            mnuTransactions.Name = "mnuTransactions";
+            mnuTransactions.Size = new Size(86, 20);
+            mnuTransactions.Text = "Transactions";
+            // 
+            // mnuShowSelectedTransactions
+            // 
+            mnuShowSelectedTransactions.Name = "mnuShowSelectedTransactions";
+            mnuShowSelectedTransactions.Size = new Size(220, 22);
+            mnuShowSelectedTransactions.Text = "Show Selected Transactions";
+            mnuShowSelectedTransactions.Click += mnuShowSelectedTransactions_Click;
+            // 
             // LorenzoWatkins_EbaySalesApp_ProjectForm1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(600, 400);
+            ClientSize = new Size(600, 425);
+            MainMenuStrip = menuStrip1;
             Name = "LorenzoWatkins_EbaySalesApp_ProjectForm1";
             Text = "EbaySalesApp";
             AcceptButton = btnCalc;
@@ -214,5 +242,8 @@
         private System.Windows.Forms.RadioButton rdoClothing;
         private System.Windows.Forms.RadioButton rdoCollectibles;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
+        private System.Windows.Forms.MenuStrip menuStrip1;
+        private System.Windows.Forms.ToolStripMenuItem mnuTransactions;
+        private System.Windows.Forms.ToolStripMenuItem mnuShowSelectedTransactions;
     }
 }

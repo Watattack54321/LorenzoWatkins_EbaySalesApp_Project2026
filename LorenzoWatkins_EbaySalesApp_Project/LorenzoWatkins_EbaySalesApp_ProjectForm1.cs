@@ -13,6 +13,7 @@ namespace LorenzoWatkins_EbaySalesApp_Project
         private decimal electronicsFee = EbaySales.ELECTRONICS_FEE;
         private decimal clothingFee = EbaySales.CLOTHING_FEE;
         private decimal collectiblesFee = EbaySales.COLLECTIBLES_FEE;
+        private const int LOG_ARRAY_SIZE = 1000;
 
         public LorenzoWatkins_EbaySalesApp_ProjectForm1()
         {
@@ -172,27 +173,30 @@ namespace LorenzoWatkins_EbaySalesApp_Project
                 outputFile = File.AppendText(fileName);
                 try
                 {
-                    outputFile.WriteLine("Date and Time: " + DateTime.Now.ToString());
-                    outputFile.WriteLine("----- New Transaction -----");
-                    outputFile.WriteLine("Customer: " + sale.CustomerName);
-                    outputFile.WriteLine("Category: " + sale.Category);
-                    outputFile.WriteLine("Sale Amount: " + sale.SaleAmount.ToString("C"));
-                    outputFile.WriteLine("eBay Fee Rate: " + sale.EbayFeeRate.ToString("P"));
-                    outputFile.WriteLine("eBay Fee: " + sale.EbayFee.ToString("C"));
-                    outputFile.WriteLine("Seller Gets: " + sale.AmountSellerGets.ToString("C"));
+                    string dateLine = "Date and Time: " + DateTime.Now.ToString();
+                    string transactionHeader = "----- New Transaction -----";
+                    char delimiter = '\n';
+                    string[] outputLines = sale.ToString().Split(delimiter);
+
+                    outputFile.WriteLine(dateLine);
+                    outputFile.WriteLine(transactionHeader);
+                    lstOut.Items.Add(dateLine);
+                    lstOut.Items.Add(transactionHeader);
+
+                    for (int i = 0; i < outputLines.Length; i++)
+                    {
+                        string outputLine = outputLines[i].Trim();
+                        outputFile.WriteLine(outputLine);
+                        lstOut.Items.Add(outputLine);
+                    }
+
                     outputFile.WriteLine();
+                    lstOut.Items.Add(string.Empty);
                 }
                 finally
                 {
                     outputFile.Close();
                 }
-
-                lstOut.Items.Add("Customer: " + sale.CustomerName);
-                lstOut.Items.Add("Category: " + sale.Category);
-                lstOut.Items.Add("Sale Amount: " + sale.SaleAmount.ToString("C"));
-                lstOut.Items.Add("eBay Fee Rate: " + sale.EbayFeeRate.ToString("P"));
-                lstOut.Items.Add("eBay Fee: " + sale.EbayFee.ToString("C"));
-                lstOut.Items.Add("Seller Gets: " + sale.AmountSellerGets.ToString("C"));
             }
             catch (IOException)
             {
@@ -202,6 +206,88 @@ namespace LorenzoWatkins_EbaySalesApp_Project
             {
                 MessageBox.Show("You do not have permission to write the transaction file.", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private string[] ReadLogFile(out int lineCount)
+        {
+            string[] logLines = new string[LOG_ARRAY_SIZE];
+            lineCount = 0;
+            StreamReader logFile;
+
+            try
+            {
+                logFile = File.OpenText(fileName);
+                try
+                {
+                    int nextCharacter = logFile.Peek();
+                    while (nextCharacter != -1 && lineCount < LOG_ARRAY_SIZE)
+                    {
+                        string logLine = logFile.ReadLine() ?? string.Empty;
+                        logLines[lineCount] = logLine.Trim();
+                        lineCount++;
+                        nextCharacter = logFile.Peek();
+                    }
+                }
+                finally
+                {
+                    logFile.Close();
+                }
+            }
+            catch (IOException)
+            {
+                MessageBox.Show("The transaction file could not be read.", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("You do not have permission to read the transaction file.", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            return logLines;
+        }
+
+        private void DisplaySelectedTransactions()
+        {
+            int lineCount;
+            string[] logLines = ReadLogFile(out lineCount);
+            string categoryText = "Category: " + selectedCategory;
+            bool transactionFound = false;
+
+            for (int i = 0; i < lineCount; i++)
+            {
+                if (logLines[i].Contains(categoryText))
+                {
+                    int startLine = i - 3;
+                    int endLine = i + 5;
+
+                    if (startLine < 0)
+                    {
+                        startLine = 0;
+                    }
+
+                    if (endLine >= lineCount)
+                    {
+                        endLine = lineCount - 1;
+                    }
+
+                    for (int transactionLine = startLine; transactionLine <= endLine; transactionLine++)
+                    {
+                        lstOut.Items.Add(logLines[transactionLine]);
+                    }
+
+                    transactionFound = true;
+                    i = endLine;
+                }
+            }
+
+            if (!transactionFound)
+            {
+                lstOut.Items.Add("No transactions found for " + selectedCategory + ".");
+            }
+        }
+
+        private void mnuShowSelectedTransactions_Click(object sender, EventArgs e)
+        {
+            DisplaySelectedTransactions();
         }
 
         private void btnClear_Click(object sender, EventArgs e)

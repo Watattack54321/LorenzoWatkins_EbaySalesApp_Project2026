@@ -80,7 +80,7 @@ namespace LorenzoWatkins_EbaySalesApp_Project
 
         public override string ToString()
         {
-            return "Customer: " + CustomerName + "\nCategory: " + Category + "\nSale Amount: " + SaleAmount.ToString("C") + "\neBay Fee: " + EbayFee.ToString("C") + "\nSeller Gets: " + AmountSellerGets.ToString("C");
+            return "Customer: " + CustomerName + "\nCategory: " + Category + "\nSale Amount: " + SaleAmount.ToString("C") + "\neBay Fee Rate: " + EbayFeeRate.ToString("P") + "\neBay Fee: " + EbayFee.ToString("C") + "\nSeller Gets: " + AmountSellerGets.ToString("C");
         }
     }
 }
