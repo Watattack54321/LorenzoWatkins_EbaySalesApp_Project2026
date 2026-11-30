@@ -88,3 +88,30 @@ eBay Fee Rate: 12.00%
 eBay Fee: $6.00
 Seller Gets: $44.00
 
+Date and Time: 11/30/2026 10:11:33 AM
+----- New Transaction -----
+Customer: EDP
+Category: Clothing
+Sale Amount: $50.00
+eBay Fee Rate: 10.00%
+eBay Fee: $5.00
+Seller Gets: $45.00
+
+Date and Time: 11/30/2026 10:11:37 AM
+----- New Transaction -----
+Customer: EDP
+Category: Electronics
+Sale Amount: $50.00
+eBay Fee Rate: 12.00%
+eBay Fee: $6.00
+Seller Gets: $44.00
+
+Date and Time: 11/30/2026 10:11:40 AM
+----- New Transaction -----
+Customer: EDP
+Category: Collectibles
+Sale Amount: $50.00
+eBay Fee Rate: 8.00%
+eBay Fee: $4.00
+Seller Gets: $46.00
+
