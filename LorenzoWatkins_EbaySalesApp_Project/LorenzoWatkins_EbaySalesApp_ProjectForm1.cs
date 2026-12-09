@@ -10,9 +10,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
         private string fileName = "EbaySalesTransactions.txt";
         private string configurationFileName = Path.Combine(AppContext.BaseDirectory, "EbaySalesFees.txt");
         private string selectedCategory = EbaySales.ELECTRONICS;
-        private decimal electronicsFee = EbaySales.ELECTRONICS_FEE;
-        private decimal clothingFee = EbaySales.CLOTHING_FEE;
-        private decimal collectiblesFee = EbaySales.COLLECTIBLES_FEE;
+        private decimal electronicsFee = EbaySales.DEFAULT_ELECTRONICS_FEE;
+        private decimal clothingFee = EbaySales.DEFAULT_CLOTHING_FEE;
+        private decimal collectiblesFee = EbaySales.DEFAULT_COLLECTIBLES_FEE;
         private const int LOG_ARRAY_SIZE = 1000;
 
         public LorenzoWatkins_EbaySalesApp_ProjectForm1()
@@ -198,9 +198,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
                     outputFile.Close();
                 }
             }
-            catch (IOException)
+            catch (FileNotFoundException)
             {
-                MessageBox.Show("The transaction could not be written to the file.", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("The transaction file could not be found.", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (UnauthorizedAccessException)
             {
@@ -233,9 +233,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
                     logFile.Close();
                 }
             }
-            catch (IOException)
+            catch (FileNotFoundException)
             {
-                MessageBox.Show("The transaction file could not be read.", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("The transaction file could not be found.", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (UnauthorizedAccessException)
             {

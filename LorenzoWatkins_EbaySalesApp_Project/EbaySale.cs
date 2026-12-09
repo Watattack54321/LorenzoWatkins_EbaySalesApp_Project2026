@@ -5,9 +5,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
         public const string ELECTRONICS = "Electronics";
         public const string CLOTHING = "Clothing";
         public const string COLLECTIBLES = "Collectibles";
-        public const decimal ELECTRONICS_FEE = 0.12m;
-        public const decimal CLOTHING_FEE = 0.10m;
-        public const decimal COLLECTIBLES_FEE = 0.08m;
+        public const decimal DEFAULT_ELECTRONICS_FEE = 0.12m;
+        public const decimal DEFAULT_CLOTHING_FEE = 0.10m;
+        public const decimal DEFAULT_COLLECTIBLES_FEE = 0.08m;
         public decimal ElectronicsFee { get; set; }
         public decimal ClothingFee { get; set; }
         public decimal CollectiblesFee { get; set; }
