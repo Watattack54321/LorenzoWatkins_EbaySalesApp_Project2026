@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
@@ -13,11 +14,39 @@ namespace LorenzoWatkins_EbaySalesApp_Project
         private decimal electronicsFee = EbaySales.DEFAULT_ELECTRONICS_FEE;
         private decimal clothingFee = EbaySales.DEFAULT_CLOTHING_FEE;
         private decimal collectiblesFee = EbaySales.DEFAULT_COLLECTIBLES_FEE;
+        private Form2 sf;
         private const int LOG_ARRAY_SIZE = 1000;
+
+        internal string ConfigurationFileName
+        {
+            get { return configurationFileName; }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        internal decimal ElectronicsFee
+        {
+            get { return electronicsFee; }
+            set { electronicsFee = value; }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        internal decimal ClothingFee
+        {
+            get { return clothingFee; }
+            set { clothingFee = value; }
+        }
+
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        internal decimal CollectiblesFee
+        {
+            get { return collectiblesFee; }
+            set { collectiblesFee = value; }
+        }
 
         public LorenzoWatkins_EbaySalesApp_ProjectForm1()
         {
             InitializeComponent();
+            sf = new Form2(this);
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -288,6 +317,11 @@ namespace LorenzoWatkins_EbaySalesApp_Project
         private void mnuShowSelectedTransactions_Click(object sender, EventArgs e)
         {
             DisplaySelectedTransactions();
+        }
+
+        private void mnuSetSettings_Click(object sender, EventArgs e)
+        {
+            sf.ShowDialog(this);
         }
 
         private void btnClear_Click(object sender, EventArgs e)

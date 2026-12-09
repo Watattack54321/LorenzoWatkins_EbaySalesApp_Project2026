@@ -45,6 +45,7 @@
             menuStrip1 = new MenuStrip();
             mnuTransactions = new ToolStripMenuItem();
             mnuShowSelectedTransactions = new ToolStripMenuItem();
+            mnuSetSettings = new ToolStripMenuItem();
             components.Add(openFileDialog1);
             grpCategory.SuspendLayout();
             SuspendLayout();
@@ -189,7 +190,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuTransactions });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { mnuTransactions, mnuSetSettings });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(600, 24);
@@ -209,6 +210,13 @@
             mnuShowSelectedTransactions.Size = new Size(220, 22);
             mnuShowSelectedTransactions.Text = "Show Selected Transactions";
             mnuShowSelectedTransactions.Click += mnuShowSelectedTransactions_Click;
+            // 
+            // mnuSetSettings
+            // 
+            mnuSetSettings.Name = "mnuSetSettings";
+            mnuSetSettings.Size = new Size(79, 20);
+            mnuSetSettings.Text = "Set Settings";
+            mnuSetSettings.Click += mnuSetSettings_Click;
             // 
             // LorenzoWatkins_EbaySalesApp_ProjectForm1
             // 
@@ -245,5 +253,6 @@
         private System.Windows.Forms.MenuStrip menuStrip1;
         private System.Windows.Forms.ToolStripMenuItem mnuTransactions;
         private System.Windows.Forms.ToolStripMenuItem mnuShowSelectedTransactions;
+        private System.Windows.Forms.ToolStripMenuItem mnuSetSettings;
     }
 }

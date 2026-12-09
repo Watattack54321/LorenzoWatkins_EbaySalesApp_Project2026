@@ -8,9 +8,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
         public const decimal DEFAULT_ELECTRONICS_FEE = 0.12m;
         public const decimal DEFAULT_CLOTHING_FEE = 0.10m;
         public const decimal DEFAULT_COLLECTIBLES_FEE = 0.08m;
-        public decimal ElectronicsFee { get; set; }
-        public decimal ClothingFee { get; set; }
-        public decimal CollectiblesFee { get; set; }
+        public static decimal ElectronicsFee { get; set; }
+        public static decimal ClothingFee { get; set; }
+        public static decimal CollectiblesFee { get; set; }
 
         public string CustomerName { get; set; }
         public string Category { get; set; }
@@ -27,9 +27,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
             EbayFee = 0m;
             AmountSellerGets = 0m;
             EbayFeeRate = 0.129m;
-            ElectronicsFee = ELECTRONICS_FEE;
-            ClothingFee = CLOTHING_FEE;
-            CollectiblesFee = COLLECTIBLES_FEE;
+            ElectronicsFee = DEFAULT_ELECTRONICS_FEE;
+            ClothingFee = DEFAULT_CLOTHING_FEE;
+            CollectiblesFee = DEFAULT_COLLECTIBLES_FEE;
         }
 
         public EbaySales(string customerName, string category, decimal saleAmount)
@@ -40,9 +40,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
             EbayFee = 0m;
             AmountSellerGets = 0m;
             EbayFeeRate = 0.129m;
-            ElectronicsFee = ELECTRONICS_FEE;
-            ClothingFee = CLOTHING_FEE;
-            CollectiblesFee = COLLECTIBLES_FEE;
+            ElectronicsFee = DEFAULT_ELECTRONICS_FEE;
+            ClothingFee = DEFAULT_CLOTHING_FEE;
+            CollectiblesFee = DEFAULT_COLLECTIBLES_FEE;
             Calculate();
         }
 
@@ -80,7 +80,7 @@ namespace LorenzoWatkins_EbaySalesApp_Project
 
         public override string ToString()
         {
-            return "Customer: " + CustomerName + "\nCategory: " + Category + "\nSale Amount: " + SaleAmount.ToString("C") + "\neBay Fee Rate: " + EbayFeeRate.ToString("P") + "\neBay Fee: " + EbayFee.ToString("C") + "\nSeller Gets: " + AmountSellerGets.ToString("C");
+            return "Customer: " + CustomerName + "\nCategory: " + Category + "\nSale Amount: " + SaleAmount.ToString("C") + "\neBay Fee Rate: " + EbayFeeRate.ToString("C") + "\neBay Fee: " + EbayFee.ToString("C") + "\nSeller Gets: " + AmountSellerGets.ToString("C");
         }
     }
 }
