@@ -62,9 +62,9 @@ namespace LorenzoWatkins_EbaySalesApp_Project
             {
                 lblError.Text = "You do not have permission to update the settings file.";
             }
-            catch (IOException)
+            catch (FileNotFoundException)
             {
-                lblError.Text = "The settings file could not be updated.";
+                lblError.Text = "The settings file could not be found.";
             }
         }
     }
